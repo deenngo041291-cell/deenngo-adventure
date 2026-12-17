@@ -83,12 +83,12 @@ cv.onpointerdown=e=>{mkac();const r=cv.getBoundingClientRect(),x=(e.clientX-r.le
 function snd(f,d=.08,t='square',v=.05,sl=0){try{if(!ac||!mu)return;const o=ac.createOscillator(),n=ac.createGain(),s=ac.currentTime;o.type=t;o.frequency.setValueAtTime(f,s);if(sl)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+sl),s+d);n.gain.setValueAtTime(v,s);n.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(n);n.connect(ac.destination);o.start();o.stop(s+d)}catch(e){}}
 const RT=[110,87.31,130.81,98],SC=[0,3,5,7,10,12,15];
 function osc(f,t,d,ty,v,dst){const o=ac.createOscillator(),n=ac.createGain();o.type=ty;o.frequency.value=f;n.gain.setValueAtTime(v,t);n.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(n);n.connect(dst||mg);o.start(t);o.stop(t+d)}
-function nz(t,d,v,hp,dst){const b=ac.createBuffer(1,Math.max(1,ac.sampleRate*d|0),ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),n=ac.createGain();s.buffer=b;f.type='highpass';f.frequency.value=hp;n.gain.setValueAtTime(v,t);n.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(f);f.connect(n);n.connect(dst||mg);s.start(t)}
-const zz=(d,v,hp)=>{if(ac&&mu)nz(ac.currentTime,d,v,hp,ac.destination)};
+function nzt(t,d,v,hp,dst){const b=ac.createBuffer(1,Math.max(1,ac.sampleRate*d|0),ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),n=ac.createGain();s.buffer=b;f.type='highpass';f.frequency.value=hp;n.gain.setValueAtTime(v,t);n.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(f);f.connect(n);n.connect(dst||mg);s.start(t)}
+const zz=(d,v,hp)=>{if(ac&&mu)nzt(ac.currentTime,d,v,hp,ac.destination)};
 function jg(L,ty){if(!ac||!mu)return;L.forEach((f,i)=>osc(f,ac.currentTime+i*.14,.3,ty,.09,ac.destination))}
 function step(i,t,bo){const b=i%16,br=(i>>4)%4,r=RT[br]*(bo?1.12:1);
  if(b%4==0||(bo&&b==14)){const o=ac.createOscillator(),n=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);n.gain.setValueAtTime(.5,t);n.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(n);n.connect(mg);o.start(t);o.stop(t+.16)}
- if(b==4||b==12)nz(t,.12,.16,1500);if(b%2==0||bo)nz(t,.03,.06,7000);
+ if(b==4||b==12)nzt(t,.12,.16,1500);if(b%2==0||bo)nzt(t,.03,.06,7000);
  if([0,3,6,8,11,14].includes(b))osc(r,t,.2,'triangle',.3);
  osc(r*4*2**(SC[(b*3+br*2)%7]/12),t,.12,'square',.045);
  if(b%4==2&&(br%2==0||bo))osc(r*8*2**(SC[(i*5>>2)%7]/12),t,.22,bo?'sawtooth':'triangle',.05)}
